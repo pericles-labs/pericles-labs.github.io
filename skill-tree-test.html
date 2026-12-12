@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <title>Skill-Tree Generator</title>
+</head>
+<body>
+
+  <input id="thema" placeholder="Was willst du lernen?">
+  <button onclick="generieren()">Jetzt Skill-Tree erstellen</button>
+  <div id="ausgabe"></div>
+
+  <script>
+    async function generieren() {
+      const themaInput = document.getElementById("thema").value;
+      const ausgabe = document.getElementById("ausgabe");
+
+      if (!themaInput) {
+        ausgabe.innerHTML = "Bitte gib zuerst ein Thema ein.";
+        return;
+      }
+
+      ausgabe.innerHTML = "Lädt...";
+
+      const url = "https://gemini-proxy.pericles-labs.workers.dev";
+      const frage = `Erstelle einen Skill-Tree für "${themaInput}" in reinem HTML (nur ul, li, h3, kein Markdown, keine Code-Blöcke).`
+
+      try {
+const antwort = await fetch(url, {
+  method: "POST",
+  headers: {
+    "Content-Type": "application/json",
+  },
+  body: JSON.stringify({
+    frage: frage
+  }),
+});
+
+const daten = await antwort.json();
+
+
+        const data = await antwort.json();
+
+        if (data.error) {
+          ausgabe.innerHTML = `Fehler: ${data.error.message}`;
+          return;
+        }
+
+        let htmlText = data.candidates[0].content.parts[0].text;
+        htmlText = htmlText.replace(/```html/g, "").replace(/```/g, "");
+
+        ausgabe.innerHTML = htmlText;
+
+      } catch (error) {
+        ausgabe.innerHTML = "Es ist ein Netzwerkfehler aufgetreten.";
+        console.error(error);
+      }
+    }
+  </script>
+
+</body>
+</html>
