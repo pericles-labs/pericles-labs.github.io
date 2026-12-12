@@ -5,7 +5,6 @@
   <title>Skill-Tree Generator</title>
 </head>
 <body>
-
   <input id="thema" placeholder="Was willst du lernen?">
   <button onclick="generieren()">Jetzt Skill-Tree erstellen</button>
   <div id="ausgabe"></div>
@@ -23,18 +22,18 @@
       ausgabe.innerHTML = "Lädt...";
 
       const url = "https://gemini-proxy.pericles-labs.workers.dev";
-      const frage = `Erstelle einen Skill-Tree für "${themaInput}" in reinem HTML (nur ul, li, h3, kein Markdown, keine Code-Blöcke).`
+      const frage = `Erstelle einen Skill-Tree für "${themaInput}" in reinem HTML (nur ul, li, h3, kein Markdown, keine Code-Blöcke).`;
 
       try {
-const antwort = await fetch(url, {
-  method: "POST",
-  headers: {
-    "Content-Type": "application/json",
-  },
-  body: JSON.stringify({
-    frage: frage
-  }),
-});
+        const antwort = await fetch(url, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({
+            frage: frage,
+          }),
+        });
 
         const data = await antwort.json();
 
@@ -47,13 +46,11 @@ const antwort = await fetch(url, {
         htmlText = htmlText.replace(/```html/g, "").replace(/```/g, "");
 
         ausgabe.innerHTML = htmlText;
-
       } catch (error) {
         ausgabe.innerHTML = "Es ist ein Netzwerkfehler aufgetreten.";
         console.error(error);
       }
     }
   </script>
-
 </body>
 </html>
